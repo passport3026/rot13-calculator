@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROT13 Cipher · Encode & Decode</title>
+  <meta name="description" content="A clean, elegant ROT13 cipher calculator. Encode and decode text instantly in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%90%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="app__header">
+      <div class="logo">
+        <span class="logo__glyph">⟲</span>
+        <span class="logo__text">ROT<span class="logo__accent">13</span></span>
+      </div>
+      <p class="app__tagline">A reversible Caesar cipher. Encode is decode.</p>
+    </header>
+
+    <section class="panel" aria-label="ROT13 converter">
+      <div class="field">
+        <div class="field__head">
+          <label class="field__label" for="input">Plain text</label>
+          <button class="chip" type="button" data-action="paste" title="Paste from clipboard">Paste</button>
+        </div>
+        <textarea
+          id="input"
+          class="field__area"
+          placeholder="Type or paste something here…"
+          spellcheck="false"
+          autocomplete="off"
+        ></textarea>
+        <div class="field__foot">
+          <span class="counter" data-counter="input">0 chars</span>
+        </div>
+      </div>
+
+      <div class="swap" aria-hidden="true">
+        <span class="swap__line"></span>
+        <span class="swap__icon">⇅</span>
+        <span class="swap__line"></span>
+      </div>
+
+      <div class="field">
+        <div class="field__head">
+          <label class="field__label" for="output">ROT13 result</label>
+          <button class="chip" type="button" data-action="copy" title="Copy result">Copy</button>
+        </div>
+        <textarea
+          id="output"
+          class="field__area field__area--readonly"
+          placeholder="…the transformed text appears here"
+          spellcheck="false"
+          readonly
+        ></textarea>
+        <div class="field__foot">
+          <span class="counter" data-counter="output">0 chars</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn--ghost" type="button" data-action="clear">Clear</button>
+        <button class="btn btn--ghost" type="button" data-action="sample">Try a sample</button>
+      </div>
+    </section>
+
+    <footer class="app__footer">
+      <p>ROT13 shifts each letter 13 places. Apply it twice and you're back to the start.</p>
+    </footer>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
